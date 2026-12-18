@@ -464,6 +464,157 @@ export const generatedMainHall: Exhibit[] = [
   },
   {
     "popup": {
+      "title": "Ai File Organizer",
+      "description": "A command-line tool that automatically sorts messy folders into a clean, hierarchical category tree using either a free offline semantic-embedding model or a bring-your-own-key Large Language Model — Claude, GPT, Gemini, or any OpenAI-compatible provider. It combines multi-provider LLM classification (with vision-based image understanding, prompt caching, structured JSON outputs, concurrent requests, and exponential-backoff retries) with crash-safe file operations (append-only journaling and one-click undo), secret-safe API key management, and content extraction from PDF, Word, PowerPoint, Excel, and images via OCR. Two interchangeable backends — a free, fully offline embedding classifier (sentence-transformers), or a bring-your-own-key LLM for higher accuracy.; Every major provider through one key — Anthropic Claude, OpenAI, Google Gemini, Groq, Mistral, DeepSeek, Together, OpenRouter, a local Ollama server, or any custom OpenAI-compatible endpoint.; Vision-based image sorting — image files are sent to multimodal models and classified by what they actually show, not just their filename.; Token-frugal LLM mode — request batching, Anthropic prompt caching, content truncation, and schema-constrained outputs keep cost low; each run prints a token/cache-hit summary.; Concurrent classification — batches run in parallel with a cache-warming first request, plus automatic retry/backoff on rate limits and server errors.; LLM category discovery — let the model propose a category tree from your own files, or supply a custom tree as JSON/YAML.; Crash-safe organization — every move is journaled to disk as it happens and an undo script is generated even if the run is interrupted; dry-run and copy modes included.; Secret-safe keys — API keys come from the environment, a gitignored .env, or a hidden prompt; they are masked in output and never written to config, logs, or undo scripts.; Privacy controls — exclude sensitive files via .organizerignore or --exclude globs, a notice before any data leaves your machine, and a fully offline mode.; Spend guard — a pre-run token estimate and a hard file-count cap prevent surprise bills.; Low-confidence Review folder — uncertain placements are quarantined instead of mis-filed.; Interactive setup wizard plus content extraction for PDF, DOCX, PPTX, XLSX, images (OCR), and text/code files. Files flow through a four-stage pipeline: scan → extract → classify → move. 1. Scan discovers files recursively, skipping hidden/system files and anything matched by a .organizerignore file or --exclude glob. 2. Extract pulls text from each file using a format-specific extractor (PDF, Word, PowerPoint, Excel, image OCR, or plain text), with character-encoding detection. 3. Classify assigns each file a path in a hierarchical category tree using the selected backend. 4. Move relocates (or copies) files into the destination tree, recording every operation to a crash-safe journal and emitting an undo script. Classification backends. The local backend embeds filenames and content with sentence-transformers and matches them to category descriptions by cosine similarity, walking the tree level by level and falling back to an \"Other\" folder when confidence drops below a per-node threshold — entirely offline, no key, no network. The LLM backend instead asks a language model to place each file directly into the tree, which handles messy or ambiguous files far better. Token frugality. The LLM backend classifies many files per request so the (large, fixed) category tree is sent once per batch rather than once per file. On Anthropic that tree lives in a cached system prompt (cachecontrol: ephemeral), so every batch after the first is dramatically cheaper. Responses are constrained with JSON-schema structured outputs (with defensive parsing as a fallback for providers that only support JSON-object mode), and per-file content is truncated to a short snippet. Vision.",
+      "tech": [
+        "Python",
+        "GitHub Actions",
+        "Make",
+        "pip",
+        "NumPy",
+        "scikit-learn",
+        "PyTorch",
+        "Pillow",
+        "OpenAI API",
+        "Anthropic API",
+        "Requests",
+        "Transformers",
+        "Computer Vision",
+        "Concurrency",
+        "Testing",
+        "LLM application development",
+        "Provider abstraction (strategy pattern)",
+        "Prompt caching",
+        "Structured outputs",
+        "Computer vision / multimodal AI",
+        "Semantic embeddings",
+        "Hierarchical classification",
+        "Concurrency & multithreading",
+        "Thread-safe state",
+        "Rate-limit handling",
+        "Fault tolerance",
+        "Crash-safe file operations",
+        "Secrets management",
+        "Content extraction",
+        "CLI design",
+        "Cost engineering",
+        "Privacy engineering",
+        "Automatic dependency management",
+        "Packaging",
+        "Automated testing",
+        "CI/CD",
+        "Design patterns"
+      ],
+      "skills": [
+        {
+          "category": "Languages",
+          "items": [
+            "Python"
+          ]
+        },
+        {
+          "category": "ML / Data",
+          "items": [
+            "NumPy",
+            "scikit-learn",
+            "PyTorch"
+          ]
+        },
+        {
+          "category": "Tools",
+          "items": [
+            "GitHub Actions",
+            "Make",
+            "pip"
+          ]
+        },
+        {
+          "category": "AI & ML",
+          "items": [
+            "OpenAI API",
+            "Anthropic API",
+            "Transformers",
+            "Computer Vision",
+            "LLM application development",
+            "Structured outputs",
+            "Computer vision / multimodal AI",
+            "Semantic embeddings",
+            "Hierarchical classification",
+            "Machine Learning",
+            "Generative AI / LLMs"
+          ]
+        },
+        {
+          "category": "Concurrency & Networking",
+          "items": [
+            "Concurrency",
+            "Concurrency & multithreading",
+            "Thread-safe state"
+          ]
+        },
+        {
+          "category": "Architecture & Design",
+          "items": [
+            "Provider abstraction (strategy pattern)",
+            "Design patterns",
+            "OOP & Design Patterns"
+          ]
+        },
+        {
+          "category": "Testing & Delivery",
+          "items": [
+            "Testing",
+            "Packaging",
+            "Automated testing",
+            "CI/CD",
+            "DevOps"
+          ]
+        },
+        {
+          "category": "Web & Backend",
+          "items": [
+            "Rate-limit handling",
+            "Content extraction",
+            "Backend / APIs"
+          ]
+        },
+        {
+          "category": "Data & Visualization",
+          "items": [
+            "Pillow",
+            "Data Analysis"
+          ]
+        },
+        {
+          "category": "Reliability & Ops",
+          "items": [
+            "Fault tolerance",
+            "Crash-safe file operations",
+            "Secrets management",
+            "Cost engineering",
+            "Privacy engineering",
+            "Automatic dependency management"
+          ]
+        },
+        {
+          "category": "Concepts & Practices",
+          "items": [
+            "Requests",
+            "Prompt caching",
+            "CLI design"
+          ]
+        }
+      ],
+      "links": [
+        {
+          "label": "GitHub",
+          "url": "https://github.com/TheYellowDuck/ai-file-organizer"
+        }
+      ]
+    }
+  },
+  {
+    "popup": {
       "title": "Web Agent",
       "description": "An autonomous LLM web agent built from scratch — a ReAct + reflection loop that drives a real headless browser (Playwright) over an accessibility-tree observation layer — paired with an honest evaluation harness over WebArena and Online-Mind2Web. The LLM layer is provider-agnostic (native Anthropic Claude / OpenAI / Gemini adapters plus a LiteLLM universal adapter for any other model), and the harness reports Wilson confidence intervals, pass@k, a failure taxonomy, and LLM-as-judge scoring. The scaffold is table stakes; the signal is the measurement — quantifying how much of any headline web-agent number comes from scoring methodology and task curation rather than capability. Claude Sonnet 4.6 driving the agent on a live Wikipedia task — search → navigate → extract → answer. (Frames from a real captured run.) action space, memory, and a ReAct loop; no agent-framework wrapper. ON vs OFF on identical tasks (the headline engineering contribution). LiteLLM universal adapter for any other model; swapping models is a config change. text, and pagination detection, with an optional Set-of-Marks screenshot modality. Online-Mind2Web LLM-as-judge, with 3-valued logic that never silently passes the unverifiable. taxonomy, and Matplotlib/pandas charts, all from reproducible JSONL trajectories. scoring, a verify-before-done gate, and site confinement. prompt caching. shopping subset the agent scores ~0.43 exact-match; a fair full-suite number would be mid-teens–30% (vs production ~60%, SOTA 71.6%, human ~78%). A solid from-scratch scaffold, not a production agent — and the writeup says exactly that. measurement/mechanism, not raw capability: +14pt from implementing WebArena's own fuzzymatch LLM scoring (I'd been under-counting \"N/A\" answers), +4pt from the one research-identified lever (an AgentOccam-style note scratchpad that cracked a 14-item extraction task). offline cross-evaluator audit holds the agent fixed and varies only the scorer: a deterministic, judge-free type-aware re-score lifts the 24-task WebArena number 0.43 → 0.61 (matching the LLM judge), and the substring-vs-type-aware disagreement is 100% one-directional (κ = 0.66) — substring systematically under-counts. That's the rule-based-under-counts direction (AgentRewardBench); the lenient WebJudge 100% on the realistic slice is the over-counts direction (Online-Mind2Web). Neither matches expert humans. scoring (strict exact-match vs lenient LLM judge), not venue — the same agent reads ~0.6 or ~1.0 depending on how you score it. but a cheaper budget/commit fix captured most of it; on saturated slices ON ≈ OFF. lowest cost; Opus matches at ~2×; Haiku is a false economy (worse and pricier). Bigger ≠ better. reported negative result); a real sandbox found three agent bugs the synthetic tests missed (all fixed). Full blow-by-blow numbers, CIs, and every caveat are in Measured results below. Every component is small and explainable: browser control, an accessibility-tree observation layer, a typed action space, a model-agnostic LLM client, and a ReAct + reflection loop. agent/ never imports eval/ — the agent doesn't know it's being benchmarked, which is what keeps the measurement honest and the agent reusable. testable module rather than a black-box framework call. it can be ablated ON vs OFF on the same tasks. adapters; any other model works through the LiteLLM universal adapter (Mistral, Llama via Ollama, Bedrock, Groq, …) via the adapter + factory pattern. Observations are a numbered list of interactable elements; the model can only act on a ref it actually saw, so hallucinated targets are caught before execution. The screenshot + vision modality is a fallback (fires when the a11y tree is empty/sparse or the agent is stuck) and how often it fires is a tracked metric. ReAct agent loop — perceive → plan → act → reflect cycle with step-budgeted termination; Reflection / self-correction — ablatable post-action self-critique that feeds the next plan;",
       "tech": [
@@ -873,157 +1024,6 @@ export const generatedMainHall: Exhibit[] = [
         {
           "label": "GitHub",
           "url": "https://github.com/TheYellowDuck/limit-order-book"
-        }
-      ]
-    }
-  },
-  {
-    "popup": {
-      "title": "Ai File Organizer",
-      "description": "A command-line tool that automatically sorts messy folders into a clean, hierarchical category tree using either a free offline semantic-embedding model or a bring-your-own-key Large Language Model — Claude, GPT, Gemini, or any OpenAI-compatible provider. It combines multi-provider LLM classification (with vision-based image understanding, prompt caching, structured JSON outputs, concurrent requests, and exponential-backoff retries) with crash-safe file operations (append-only journaling and one-click undo), secret-safe API key management, and content extraction from PDF, Word, PowerPoint, Excel, and images via OCR. Two interchangeable backends — a free, fully offline embedding classifier (sentence-transformers), or a bring-your-own-key LLM for higher accuracy.; Every major provider through one key — Anthropic Claude, OpenAI, Google Gemini, Groq, Mistral, DeepSeek, Together, OpenRouter, a local Ollama server, or any custom OpenAI-compatible endpoint.; Vision-based image sorting — image files are sent to multimodal models and classified by what they actually show, not just their filename.; Token-frugal LLM mode — request batching, Anthropic prompt caching, content truncation, and schema-constrained outputs keep cost low; each run prints a token/cache-hit summary.; Concurrent classification — batches run in parallel with a cache-warming first request, plus automatic retry/backoff on rate limits and server errors.; LLM category discovery — let the model propose a category tree from your own files, or supply a custom tree as JSON/YAML.; Crash-safe organization — every move is journaled to disk as it happens and an undo script is generated even if the run is interrupted; dry-run and copy modes included.; Secret-safe keys — API keys come from the environment, a gitignored .env, or a hidden prompt; they are masked in output and never written to config, logs, or undo scripts.; Privacy controls — exclude sensitive files via .organizerignore or --exclude globs, a notice before any data leaves your machine, and a fully offline mode.; Spend guard — a pre-run token estimate and a hard file-count cap prevent surprise bills.; Low-confidence Review folder — uncertain placements are quarantined instead of mis-filed.; Interactive setup wizard plus content extraction for PDF, DOCX, PPTX, XLSX, images (OCR), and text/code files. Files flow through a four-stage pipeline: scan → extract → classify → move. 1. Scan discovers files recursively, skipping hidden/system files and anything matched by a .organizerignore file or --exclude glob. 2. Extract pulls text from each file using a format-specific extractor (PDF, Word, PowerPoint, Excel, image OCR, or plain text), with character-encoding detection. 3. Classify assigns each file a path in a hierarchical category tree using the selected backend. 4. Move relocates (or copies) files into the destination tree, recording every operation to a crash-safe journal and emitting an undo script. Classification backends. The local backend embeds filenames and content with sentence-transformers and matches them to category descriptions by cosine similarity, walking the tree level by level and falling back to an \"Other\" folder when confidence drops below a per-node threshold — entirely offline, no key, no network. The LLM backend instead asks a language model to place each file directly into the tree, which handles messy or ambiguous files far better. Token frugality. The LLM backend classifies many files per request so the (large, fixed) category tree is sent once per batch rather than once per file. On Anthropic that tree lives in a cached system prompt (cachecontrol: ephemeral), so every batch after the first is dramatically cheaper. Responses are constrained with JSON-schema structured outputs (with defensive parsing as a fallback for providers that only support JSON-object mode), and per-file content is truncated to a short snippet. Vision.",
-      "tech": [
-        "Python",
-        "GitHub Actions",
-        "Make",
-        "pip",
-        "NumPy",
-        "scikit-learn",
-        "PyTorch",
-        "Pillow",
-        "OpenAI API",
-        "Anthropic API",
-        "Requests",
-        "Transformers",
-        "Computer Vision",
-        "Concurrency",
-        "Testing",
-        "LLM application development",
-        "Provider abstraction (strategy pattern)",
-        "Prompt caching",
-        "Structured outputs",
-        "Computer vision / multimodal AI",
-        "Semantic embeddings",
-        "Hierarchical classification",
-        "Concurrency & multithreading",
-        "Thread-safe state",
-        "Rate-limit handling",
-        "Fault tolerance",
-        "Crash-safe file operations",
-        "Secrets management",
-        "Content extraction",
-        "CLI design",
-        "Cost engineering",
-        "Privacy engineering",
-        "Automatic dependency management",
-        "Packaging",
-        "Automated testing",
-        "CI/CD",
-        "Design patterns"
-      ],
-      "skills": [
-        {
-          "category": "Languages",
-          "items": [
-            "Python"
-          ]
-        },
-        {
-          "category": "ML / Data",
-          "items": [
-            "NumPy",
-            "scikit-learn",
-            "PyTorch"
-          ]
-        },
-        {
-          "category": "Tools",
-          "items": [
-            "GitHub Actions",
-            "Make",
-            "pip"
-          ]
-        },
-        {
-          "category": "AI & ML",
-          "items": [
-            "OpenAI API",
-            "Anthropic API",
-            "Transformers",
-            "Computer Vision",
-            "LLM application development",
-            "Structured outputs",
-            "Computer vision / multimodal AI",
-            "Semantic embeddings",
-            "Hierarchical classification",
-            "Machine Learning",
-            "Generative AI / LLMs"
-          ]
-        },
-        {
-          "category": "Concurrency & Networking",
-          "items": [
-            "Concurrency",
-            "Concurrency & multithreading",
-            "Thread-safe state"
-          ]
-        },
-        {
-          "category": "Architecture & Design",
-          "items": [
-            "Provider abstraction (strategy pattern)",
-            "Design patterns",
-            "OOP & Design Patterns"
-          ]
-        },
-        {
-          "category": "Testing & Delivery",
-          "items": [
-            "Testing",
-            "Packaging",
-            "Automated testing",
-            "CI/CD",
-            "DevOps"
-          ]
-        },
-        {
-          "category": "Web & Backend",
-          "items": [
-            "Rate-limit handling",
-            "Content extraction",
-            "Backend / APIs"
-          ]
-        },
-        {
-          "category": "Data & Visualization",
-          "items": [
-            "Pillow",
-            "Data Analysis"
-          ]
-        },
-        {
-          "category": "Reliability & Ops",
-          "items": [
-            "Fault tolerance",
-            "Crash-safe file operations",
-            "Secrets management",
-            "Cost engineering",
-            "Privacy engineering",
-            "Automatic dependency management"
-          ]
-        },
-        {
-          "category": "Concepts & Practices",
-          "items": [
-            "Requests",
-            "Prompt caching",
-            "CLI design"
-          ]
-        }
-      ],
-      "links": [
-        {
-          "label": "GitHub",
-          "url": "https://github.com/TheYellowDuck/ai-file-organizer"
         }
       ]
     }
@@ -2434,10 +2434,10 @@ export const generatedSkills: Exhibit[] = [
       "title": "Languages",
       "description": "Languages across my repositories, by usage.",
       "tech": [
+        "Python",
         "TypeScript",
         "JavaScript",
         "TeX",
-        "Python",
         "Jupyter Notebook",
         "Java",
         "C++",
@@ -2455,8 +2455,14 @@ export const generatedSkills: Exhibit[] = [
         "OpenAI API",
         "Anthropic API",
         "Transformers",
-        "Retrieval-Augmented Generation (RAG)",
+        "Computer Vision",
+        "LLM application development",
+        "Structured outputs",
         "Semantic Search & Embeddings",
+        "Hierarchical classification",
+        "Machine Learning",
+        "Generative AI / LLMs",
+        "Retrieval-Augmented Generation (RAG)",
         "Cross-encoder reranking",
         "Listwise LLM reranking",
         "Personalized PageRank",
@@ -2464,8 +2470,6 @@ export const generatedSkills: Exhibit[] = [
         "LLM-as-Judge Evaluation",
         "Grounded generation",
         "Prompt engineering",
-        "Machine Learning",
-        "Generative AI / LLMs",
         "Reinforcement Learning from Human Feedback (RLHF)",
         "Policy-gradient methods",
         "Reward modeling",
@@ -2476,10 +2480,6 @@ export const generatedSkills: Exhibit[] = [
         "Parameter-efficient fine-tuning",
         "Reward-hacking mitigation",
         "Probabilistic reasoning",
-        "Computer Vision",
-        "LLM application development",
-        "Structured outputs",
-        "Hierarchical classification",
         "ReAct agent loop",
         "Reflection / self-correction",
         "Accessibility-tree observation",
@@ -2544,16 +2544,16 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Concurrency & Networking",
       "tech": [
+        "Concurrency",
+        "Thread-safe state",
         "Multiplayer presence",
         "Real-time animation",
         "Networking",
         "Distributed / multi-GPU training",
-        "Concurrency",
         "Real-time state propagation",
         "Real-time control loop",
         "Producer–consumer queue",
         "Background processing",
-        "Thread-safe state",
         "Wait-free synchronization",
         "Distributed Systems",
         "Parallel evaluation"
@@ -2697,13 +2697,15 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Web & Backend",
       "tech": [
+        "Rate-limit handling",
+        "Content extraction",
+        "Backend / APIs",
         "GraphQL",
         "REST",
         "REST API and route handlers",
         "Redis with Upstash REST API",
         "External API integration",
         "Web Development",
-        "Backend / APIs",
         "Automation / Scraping",
         "Provider-agnostic API design",
         "HTTP server",
@@ -2711,8 +2713,6 @@ export const generatedSkills: Exhibit[] = [
         "Browser automation",
         "Anti-bot stealth",
         "Dynamic web scraping",
-        "Rate-limit handling",
-        "Content extraction",
         "LiteLLM",
         "Rate-limit resilience"
       ]
@@ -2722,9 +2722,10 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Architecture & Design",
       "tech": [
+        "Provider abstraction (strategy pattern)",
+        "Object-Oriented Design",
         "Game engine architecture",
         "Software design",
-        "Object-Oriented Design",
         "Event-driven programming",
         "Game loop architecture",
         "Separation of concerns",
@@ -2747,7 +2748,6 @@ export const generatedSkills: Exhibit[] = [
         "Navigation",
         "Component reuse",
         "Lifecycle awareness",
-        "Provider abstraction (strategy pattern)",
         "Factory pattern"
       ]
     }
@@ -2756,12 +2756,12 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Testing & Delivery",
       "tech": [
-        "CI/CD & DevOps",
         "Testing",
+        "Packaging",
+        "CI/CD & DevOps",
         "Benchmarking",
         "JAR Packaging",
         "Cross-Platform Builds",
-        "Packaging",
         "Property-Based Testing",
         "Debugging with invariants",
         "Gradle build system",
@@ -2775,6 +2775,12 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Reliability & Ops",
       "tech": [
+        "Fault tolerance",
+        "Crash-safe file operations",
+        "Secrets management",
+        "Cost engineering",
+        "Privacy engineering",
+        "Automatic dependency management",
         "Accessibility and performance",
         "Incremental computation",
         "Resilience engineering",
@@ -2782,12 +2788,6 @@ export const generatedSkills: Exhibit[] = [
         "Performance optimisation",
         "Robust error handling",
         "Error handling",
-        "Fault tolerance",
-        "Crash-safe file operations",
-        "Secrets management",
-        "Cost engineering",
-        "Privacy engineering",
-        "Automatic dependency management",
         "Failure taxonomy"
       ]
     }
@@ -2809,8 +2809,8 @@ export const generatedSkills: Exhibit[] = [
       "title": "ML / Data",
       "tech": [
         "NumPy",
-        "PyTorch",
         "scikit-learn",
+        "PyTorch",
         "Pandas",
         "Matplotlib",
         "SciPy"
@@ -2821,13 +2821,13 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Data & Visualization",
       "tech": [
+        "Pillow",
+        "Data Analysis",
         "PDF parsing",
         "Interactive data visualization",
-        "Data Analysis",
         "Image processing",
         "Grayscale conversion",
         "Image scaling",
-        "Pillow",
         "Data visualization"
       ]
     }
@@ -2853,17 +2853,17 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Tools",
       "tech": [
-        "TypeScript",
         "GitHub Actions",
+        "Make",
+        "pip",
+        "TypeScript",
         "Vitest",
         "ESLint",
         "Tailwind",
-        "pip",
         "CMake",
         "Selenium",
         "Gradle",
         "JUnit",
-        "Make",
         "Playwright",
         "Docker"
       ]
@@ -2873,11 +2873,13 @@ export const generatedSkills: Exhibit[] = [
     "popup": {
       "title": "Concepts & Practices",
       "tech": [
+        "Requests",
+        "Prompt caching",
+        "CLI design",
         "Framer Motion",
         "R",
         "React and Next.js (App Router)",
         "Assembly",
-        "CLI design",
         "Conditional compilation",
         "Command parsing",
         "Stochastic behaviour",
@@ -2889,8 +2891,6 @@ export const generatedSkills: Exhibit[] = [
         "Java",
         "Multi-language fluency",
         "Set operations",
-        "Requests",
-        "Prompt caching",
         "Practical utilities",
         "Teaching & mentoring",
         "Self-directed learning",
@@ -2915,5 +2915,5 @@ export const generatedSkills: Exhibit[] = [
 export const generatedMeta = {
   "username": "TheYellowDuck",
   "repoCount": 21,
-  "syncedAt": "2026-12-17T12:03:27.822Z"
+  "syncedAt": "2026-12-18T11:46:07.817Z"
 };
